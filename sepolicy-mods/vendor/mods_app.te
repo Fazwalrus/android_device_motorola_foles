@@ -5,7 +5,7 @@ allow mods_app self:netlink_kobject_uevent_socket { bind create read setopt };
 
 allow mods_app greybus_fw_data_file:dir create_dir_perms;
 allow mods_app greybus_fw_data_file:file create_file_perms;
-allow mods_app greybus_raw_device:chr_file open;
+allow mods_app greybus_raw_device:chr_file rw_file_perms;
 
 allow mods_app audioserver_service:service_manager find;
 allow mods_app cameraserver_service:service_manager find;

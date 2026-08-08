@@ -28,3 +28,4 @@
 
 # v4l2-hal control node, created by v4l2-hal.ko
 /dev/v4l2-hal-ctrl                                           u:object_r:mods_camd_device:s0
+/sys/module/uvcvideo/parameters/quirks                       u:object_r:sysfs_greybus:s0

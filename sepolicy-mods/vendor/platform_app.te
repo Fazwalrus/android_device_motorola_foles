@@ -15,3 +15,6 @@ allow platform_app greybus_fw_data_file:dir create_dir_perms;
 allow platform_app greybus_fw_data_file:file create_file_perms;
 allow platform_app input_device:chr_file getattr;
 allow platform_app input_device:dir search;
+
+# ModService's UI process runs as platform_app and reads this on startup.
+get_prop(platform_app, retaildemo_prop)

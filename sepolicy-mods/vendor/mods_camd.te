@@ -18,6 +18,12 @@ allow mods_camd sysfs_greybus:file rw_file_perms;
 allow mods_camd sysfs:file { getattr open read };
 allow mods_camd vendor_sysfs_graphics:file { getattr open read };
 
+# Walks the power-supply tree to tell whether the attached mod is bus-powered.
+# Needs the file read as well as the dir search - it is the "online" attribute
+# it is actually after, the directory is only the way in.
+allow mods_camd vendor_sysfs_usb_supply:dir search;
+allow mods_camd vendor_sysfs_usb_supply:file r_file_perms;
+
 allow mods_camd cameraserver:fd use;
 allow mods_camd gpu_device:chr_file { ioctl open read write };
 allow mods_camd surfaceflinger:fd use;

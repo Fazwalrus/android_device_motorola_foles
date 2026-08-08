@@ -55,7 +55,6 @@ BOARD_USES_RECOVERY_AS_BOOT := true
 TARGET_LD_SHIM_LIBS := /vendor/bin/charge_only_mode|libshim_charge_only.so
 
 # SELinux
-BOARD_KERNEL_CMDLINE += androidboot.selinux=permissive
 BOARD_SEPOLICY_DIRS += $(DEVICE_PATH)/sepolicy/vendor
 PRODUCT_PRIVATE_SEPOLICY_DIRS += $(DEVICE_PATH)/sepolicy-mods/private
 PRODUCT_PUBLIC_SEPOLICY_DIRS += $(DEVICE_PATH)/sepolicy-mods/public
