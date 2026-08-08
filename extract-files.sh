@@ -47,3 +47,11 @@ BLOB_ROOT="$ANDROID_ROOT"/vendor/"$VENDOR"/"$DEVICE"/proprietary
 
 CAMERA_HAL="$BLOB_ROOT"/vendor/lib64/hw/com.qti.chi.override.so
 sed -i "s/libhidltransport.so/qtimutex.so\x00\x00\x00\x00\x00\x00\x00\x00/" "$CAMERA_HAL"
+
+# motorola.hardware.vibrator@1.0.so links against libhidlbase-v32.so, which was
+# merged into libhidlbase.so in Android 10. Without this, fmwkwrapper's
+# IntentReceiver dies with UnsatisfiedLinkError on every mod intent
+# ("com.motorola.modservice.fmwkwrapper keeps stopping"). Same length, so the
+# name is padded with NULs rather than shifting the string table.
+MOT_VIBRATOR="$BLOB_ROOT"/system/lib64/motorola.hardware.vibrator@1.0.so
+sed -i "s/libhidlbase-v32.so/libhidlbase.so\x00\x00\x00\x00/" "$MOT_VIBRATOR"
