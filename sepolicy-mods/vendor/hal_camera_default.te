@@ -1,0 +1,16 @@
+# The Insta-Share Printer mod carries a physical shutter button. The mod
+# registers itself as a HID input device over greybus -
+#
+#   input: 1-3.6 22B8:FFFF as
+#     /devices/platform/mods_ap/greybus1/1-3/1-3.6/0007:22B8:FFFF.0001/input/input9
+#
+# (22B8 is Motorola's USB vendor ID) - and the camera HAL enumerates
+# /dev/input/* to find it, identifying the device by name via the EVIOCGNAME
+# ioctl (0x4506). Without this the button press is never seen and the mod does
+# nothing when pressed.
+#
+# This is not camera-mod support, which is a separate and unsolvable problem -
+# it is the printer's button, which happens to be routed through the camera
+# HAL because pressing it is meant to open the camera to take a photo to print.
+allow hal_camera_default input_device:dir r_dir_perms;
+allow hal_camera_default input_device:chr_file { r_file_perms ioctl };
