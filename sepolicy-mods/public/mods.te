@@ -23,3 +23,8 @@ type greybus_fw_data_file, file_type, core_data_file_type, data_file_type, mlstr
 
 # The ModService binder service
 type mods_service, service_manager_type;
+
+# sys.mod.batterymode - read/written by MotHealth (motorola.hardware.health@1.0)
+# and by system_server's BatteryService when merging mod battery state. Public
+# because both a vendor HAL and a core domain need it.
+system_public_prop(batt_prop)

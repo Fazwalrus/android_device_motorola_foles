@@ -1,0 +1,4 @@
+# BatteryService merges mod battery state from MotHealth (services/core/java/
+# com/android/server/BatteryService.java, upstream since LineageOS Gerrit
+# 318067) and reads sys.mod.batterymode while doing so.
+get_prop(system_server, batt_prop)
