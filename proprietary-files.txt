@@ -266,6 +266,11 @@ vendor/firmware/ipa_fws.b04
 vendor/firmware/ipa_fws.elf
 vendor/firmware/ipa_fws.mdt
 
+# MotHealth
+vendor/bin/hw/motorola.hardware.health@1.0-service
+vendor/etc/init/motorola.hardware.health@1.0-service.rc
+vendor/lib64/motorola.hardware.health@1.0.so|143b16682bf95a323a2ea49077e1a7d896c5bbff
+
 # Moto Mods
 system/etc/firmware/upd-00000126-00001001-fed70128-fffe0001-02.tftf
 system/etc/permissions/com.motorola.mod.protocols.xml
