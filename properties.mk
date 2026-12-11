@@ -2,6 +2,10 @@
 # Properties for foles
 #
 
+# Select the stock 32-bit primary HAL for Moto Mods audio.
+PRODUCT_VENDOR_PROPERTIES += \
+    ro.hardware.audio.primary=foles
+
 # Camera
 PRODUCT_PROPERTY_OVERRIDES += \
     persist.vendor.camera.physical.num=2

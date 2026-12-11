@@ -19,6 +19,20 @@ function blob_fixup() {
             python3 "${device_dir}/fixup-mod-framework-proxy.py" \
                 "${device_dir}/../../.." "$2" || return 1
             ;;
+        vendor/lib/hw/audio.primary.foles.so)
+            [ -z "$2" ] && return 0
+            "${PATCHELF}" --replace-needed libtinyalsa.so libtinyalsa_foles.so "$2" &&
+                "${PATCHELF}" --set-soname audio.primary.foles.so "$2" || return 1
+            ;;
+        vendor/lib/libtinyalsa_foles.so)
+            [ -z "$2" ] && return 0
+            "${PATCHELF}" --set-soname libtinyalsa_foles.so "$2" || return 1
+            ;;
+        vendor/lib/libmotaudioutils.so)
+            [ -z "$2" ] && return 0
+            # The stock library imports no symbols from this Android 10 graphics library.
+            "${PATCHELF}" --remove-needed libgui_vendor.so "$2" || return 1
+            ;;
         *)
             return 1
             ;;

@@ -1,5 +1,12 @@
 # All unpinned blobs below are extracted from Foles QPFS30.130-15-11-15
 
+# Audio - Moto Mods
+vendor/lib/hw/audio.primary.sm6150.so:vendor/lib/hw/audio.primary.foles.so|1a2ffd2b4a4d287dc7261f43b102f9f4c08a7572|1554d9b89260b6fbbb48e11f93b606b3a41c439a
+vendor/lib/libmotaudioutils.so|4c667d9b1748d49fc1317dfec75ce113c18ee482|14dda0361a9b847daa06f84b053e918493a3bf63
+vendor/lib/libtinycompress_vendor.so
+vendor/lib/libunshorten.so
+vendor/lib/vndk/libtinyalsa.so:vendor/lib/libtinyalsa_foles.so|566edfab076fdcc8512bfc67e9e5a2d55612766b|8bd4fad664fcf192ac78c472a66c9cd6accfb69b
+
 # ACDB
 vendor/etc/acdbdata/Bluetooth_cal.acdb
 vendor/etc/acdbdata/Codec_cal.acdb

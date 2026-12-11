@@ -1,0 +1,2 @@
+# The stock primary audio HAL reads the Greybus codec capabilities and routes.
+r_dir_file(hal_audio_default, sysfs_greybus)
