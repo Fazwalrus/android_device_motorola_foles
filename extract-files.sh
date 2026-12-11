@@ -13,6 +13,12 @@ function blob_fixup() {
             [ "$2" = "" ] && return 0
             sed -i "s|mot_mod|oem_5020|g" "${2}"
             ;;
+        system/priv-app/ModFmwkProxyService/ModFmwkProxyService.apk)
+            [ "$2" = "" ] && return 0
+            local device_dir="${BASH_SOURCE[0]%/*}"
+            python3 "${device_dir}/fixup-mod-framework-proxy.py" \
+                "${device_dir}/../../.." "$2" || return 1
+            ;;
         *)
             return 1
             ;;
@@ -44,6 +50,13 @@ if [[ ! -d "$MY_DIR" ]]; then MY_DIR="$PWD"; fi
 
 ANDROID_ROOT="$MY_DIR"/../../..
 BLOB_ROOT="$ANDROID_ROOT"/vendor/"$VENDOR"/"$DEVICE"/proprietary
+
+# An existing checkout can still have the original pinned APK. The common
+# extractor skips fixups when it reuses a pinned file.
+MOD_FRAMEWORK_PROXY=system/priv-app/ModFmwkProxyService/ModFmwkProxyService.apk
+if [[ -f "$BLOB_ROOT/$MOD_FRAMEWORK_PROXY" ]]; then
+    blob_fixup "$MOD_FRAMEWORK_PROXY" "$BLOB_ROOT/$MOD_FRAMEWORK_PROXY"
+fi
 
 CAMERA_HAL="$BLOB_ROOT"/vendor/lib64/hw/com.qti.chi.override.so
 sed -i "s/libhidltransport.so/qtimutex.so\x00\x00\x00\x00\x00\x00\x00\x00/" "$CAMERA_HAL"

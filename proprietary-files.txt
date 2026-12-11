@@ -286,7 +286,7 @@ system/lib64/libmodhw.so;SYMLINK=system/priv-app/ModFmwkProxyService/lib/arm64/l
 system/lib64/libmodmanager_system.so
 system/lib64/libvibratorhw.so;SYMLINK=system/priv-app/ModFmwkProxyService/lib/arm64/libvibratorhw.so
 system/lib64/motorola.hardware.vibrator@1.0.so
-system/priv-app/ModFmwkProxyService/ModFmwkProxyService.apk|37a020b2350748a5f684870d652a1e3e31d8d1e2
+system/priv-app/ModFmwkProxyService/ModFmwkProxyService.apk|37a020b2350748a5f684870d652a1e3e31d8d1e2|5808227222e18c824fbe32ef88256034d2bd3c15
 system/priv-app/ModService/ModService.apk|c823ccd189721d1c39ba667e8a7d1151cdf88a8d
 system/priv-app/ProjectorApp/ProjectorApp.apk|fd501856dc2f20a78397ef770cfe5f7a73ead9ca
 vendor/bin/mods_camd
