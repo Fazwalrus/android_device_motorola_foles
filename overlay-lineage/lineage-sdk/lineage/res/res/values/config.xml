@@ -17,6 +17,16 @@
 -->
 
 <resources>
+    <!-- Resource overlays replace both arrays, so retain the LineageParts handler. -->
+    <string-array name="config_deviceKeyHandlerLibs" translatable="false">
+        <item>/system/framework/FolesDeviceKeyHandler.jar</item>
+        <item>/system_ext/priv-app/LineageParts/LineageParts.apk</item>
+    </string-array>
+    <string-array name="config_deviceKeyHandlerClasses" translatable="false">
+        <item>org.lineageos.foles.input.FolesDeviceKeyHandler</item>
+        <item>org.lineageos.lineageparts.gestures.KeyHandler</item>
+    </string-array>
+
     <!-- All the capabilities of the LEDs on this device, stored as a bit field.
          This integer should equal the sum of the corresponding value for each
          of the following capabilities present:

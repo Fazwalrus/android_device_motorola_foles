@@ -1,0 +1,8 @@
+// SPDX-License-Identifier: Apache-2.0
+
+java_library {
+    name: "FolesDeviceKeyHandler",
+    srcs: ["src/org/lineageos/foles/input/FolesDeviceKeyHandler.java"],
+    libs: ["org.lineageos.platform"],
+    installable: true,
+}
