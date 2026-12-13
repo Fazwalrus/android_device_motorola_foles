@@ -19,6 +19,12 @@ function blob_fixup() {
             python3 "${device_dir}/fixup-mod-framework-proxy.py" \
                 "${device_dir}/../../.." "$2" || return 1
             ;;
+        system/priv-app/ModService/ModService.apk)
+            [ "$2" = "" ] && return 0
+            local device_dir="${BASH_SOURCE[0]%/*}"
+            python3 "${device_dir}/fixup-mod-consent-notify.py" \
+                "${device_dir}/../../.." "$2" || return 1
+            ;;
         vendor/lib/hw/audio.primary.foles.so)
             [ -z "$2" ] && return 0
             "${PATCHELF}" --replace-needed libtinyalsa.so libtinyalsa_foles.so "$2" &&
@@ -70,6 +76,12 @@ BLOB_ROOT="$ANDROID_ROOT"/vendor/"$VENDOR"/"$DEVICE"/proprietary
 MOD_FRAMEWORK_PROXY=system/priv-app/ModFmwkProxyService/ModFmwkProxyService.apk
 if [[ -f "$BLOB_ROOT/$MOD_FRAMEWORK_PROXY" ]]; then
     blob_fixup "$MOD_FRAMEWORK_PROXY" "$BLOB_ROOT/$MOD_FRAMEWORK_PROXY"
+fi
+
+# The extractor may reuse the original pinned APK without running its fixup.
+MOD_SERVICE=system/priv-app/ModService/ModService.apk
+if [[ -f "$BLOB_ROOT/$MOD_SERVICE" ]]; then
+    blob_fixup "$MOD_SERVICE" "$BLOB_ROOT/$MOD_SERVICE"
 fi
 
 CAMERA_HAL="$BLOB_ROOT"/vendor/lib64/hw/com.qti.chi.override.so
