@@ -25,6 +25,12 @@ function blob_fixup() {
             python3 "${device_dir}/fixup-mod-consent-notify.py" \
                 "${device_dir}/../../.." "$2" || return 1
             ;;
+        system/priv-app/ProjectorApp/ProjectorApp.apk)
+            [ "$2" = "" ] && return 0
+            local device_dir="${BASH_SOURCE[0]%/*}"
+            python3 "${device_dir}/fixup-projector-services.py" \
+                "${device_dir}/../../.." "$2" || return 1
+            ;;
         vendor/lib/hw/audio.primary.foles.so)
             [ -z "$2" ] && return 0
             "${PATCHELF}" --replace-needed libtinyalsa.so libtinyalsa_foles.so "$2" &&
@@ -82,6 +88,12 @@ fi
 MOD_SERVICE=system/priv-app/ModService/ModService.apk
 if [[ -f "$BLOB_ROOT/$MOD_SERVICE" ]]; then
     blob_fixup "$MOD_SERVICE" "$BLOB_ROOT/$MOD_SERVICE"
+fi
+
+# The extractor may reuse the original pinned APK without running its fixup.
+PROJECTOR_APP=system/priv-app/ProjectorApp/ProjectorApp.apk
+if [[ -f "$BLOB_ROOT/$PROJECTOR_APP" ]]; then
+    blob_fixup "$PROJECTOR_APP" "$BLOB_ROOT/$PROJECTOR_APP"
 fi
 
 CAMERA_HAL="$BLOB_ROOT"/vendor/lib64/hw/com.qti.chi.override.so
