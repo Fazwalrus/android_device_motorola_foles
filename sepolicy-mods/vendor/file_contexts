@@ -9,6 +9,7 @@
 /(vendor|system/vendor)/lib/modules/v4l2-hal\.ko             u:object_r:vendor_kernel_modules:s0
 
 # Greybus (Mods)
+/sys/devices/platform/soc/soc:muc_svc@0/mods_interfaces/3/hotplug u:object_r:sysfs_foles_mod_hotplug:s0
 /dev/gbraw[0-9]*                                             u:object_r:greybus_raw_device:s0
 /sys/bus/greybus(/.*)?                                       u:object_r:sysfs_greybus:s0
 /sys/devices/platform/mods_ap(/.*)?                          u:object_r:sysfs_greybus:s0

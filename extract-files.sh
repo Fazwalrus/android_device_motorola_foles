@@ -31,6 +31,26 @@ function blob_fixup() {
             python3 "${device_dir}/fixup-projector-services.py" \
                 "${device_dir}/../../.." "$2" || return 1
             ;;
+        vendor/bin/charge_only_mode)
+            [ -z "$2" ] && return 0
+            if "${PATCHELF}" --print-needed "$2" | grep -Fxq libmodmanager.so; then
+                "${PATCHELF}" --replace-needed libmodmanager.so libmodmanager_charge_only.so "$2" || return 1
+            fi
+            "${PATCHELF}" --print-needed "$2" | grep -Fxq libmodmanager_charge_only.so || return 1
+            ;;
+        vendor/lib64/libmodmanager_charge_only.so)
+            [ -z "$2" ] && return 0
+            case "$(sha1sum "$2" | cut -d' ' -f1)" in
+                d6f09e9c38dd648c3afb579aa66a8607a02d826e)
+                    "${PATCHELF}" --set-soname libmodmanager_charge_only.so "$2" || return 1
+                    ;;
+                97e9e7dcf3ef280fc14db1cd26e12a1d19de6246) ;;
+                *)
+                    printf 'Expected the stock Foles charge-only Mod manager: %s\n' "$2" >&2
+                    return 1
+                    ;;
+            esac
+            ;;
         vendor/lib/hw/audio.primary.foles.so)
             [ -z "$2" ] && return 0
             "${PATCHELF}" --replace-needed libtinyalsa.so libtinyalsa_foles.so "$2" &&
@@ -95,6 +115,13 @@ PROJECTOR_APP=system/priv-app/ProjectorApp/ProjectorApp.apk
 if [[ -f "$BLOB_ROOT/$PROJECTOR_APP" ]]; then
     blob_fixup "$PROJECTOR_APP" "$BLOB_ROOT/$PROJECTOR_APP"
 fi
+
+# Pinned copies can be reused without running the common extractor's fixup.
+for charger_blob in vendor/bin/charge_only_mode vendor/lib64/libmodmanager_charge_only.so; do
+    if [[ -f "$BLOB_ROOT/$charger_blob" ]]; then
+        blob_fixup "$charger_blob" "$BLOB_ROOT/$charger_blob"
+    fi
+done
 
 CAMERA_HAL="$BLOB_ROOT"/vendor/lib64/hw/com.qti.chi.override.so
 sed -i "s/libhidltransport.so/qtimutex.so\x00\x00\x00\x00\x00\x00\x00\x00/" "$CAMERA_HAL"

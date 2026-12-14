@@ -7,3 +7,5 @@ genfscon sysfs /devices/platform/soc/0.apba_ctrl                u:object_r:sysfs
 genfscon sysfs /devices/platform/mods_codec.0                   u:object_r:sysfs_greybus:s0
 genfscon sysfs /class/power_supply/gb_ptp                       u:object_r:sysfs_greybus:s0
 genfscon sysfs /module/qpnp_smbcharger_mmi                      u:object_r:sysfs_greybus:s0
+
+genfscon sysfs /devices/platform/soc/soc:muc_svc@0/mods_interfaces/3/hotplug u:object_r:sysfs_foles_mod_hotplug:s0

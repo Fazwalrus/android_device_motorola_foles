@@ -1,0 +1,9 @@
+# Foles external interface uses this node to submit the manager's result.
+type sysfs_foles_mod_hotplug, fs_type, sysfs_type, mlstrustedobject;
+
+# The stock charger manager verifies the manifest before submitting its decision.
+allow charge_only sysfs_foles_mod_hotplug:file { open write };
+
+# Preserve access for the booted authorization callers after relabeling.
+allow mods_app sysfs_foles_mod_hotplug:file rw_file_perms;
+allow platform_app sysfs_foles_mod_hotplug:file rw_file_perms;

@@ -301,6 +301,7 @@ vendor/lib/com.motorola.mod@1.0_vendor.so
 vendor/lib/libmodmanager.so
 vendor/lib64/com.motorola.mod@1.0_vendor.so
 vendor/lib64/libmodmanager.so
+vendor/lib64/libmodmanager.so:vendor/lib64/libmodmanager_charge_only.so|d6f09e9c38dd648c3afb579aa66a8607a02d826e|97e9e7dcf3ef280fc14db1cd26e12a1d19de6246
 
 # OEM
 vendor/etc/vhw.xml
@@ -355,7 +356,7 @@ vendor/firmware/aw869x_rtp_Terrabytes.bin
 # Sensors
 vendor/bin/sensors.qti
 vendor/bin/capsense_reset
-vendor/bin/charge_only_mode
+vendor/bin/charge_only_mode|e705cc63bc66a168857aec2b1c4d8900c95bbdf2|7a301891a257eae5f0460b41ad9c8ee69f14e763
 vendor/lib/libssc.so
 vendor/lib64/libssc.so
 vendor/lib64/hw/vendor.qti.hardware.sensorscalibrate@1.0-impl.so
