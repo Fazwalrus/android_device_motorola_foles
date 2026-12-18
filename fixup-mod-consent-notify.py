@@ -62,11 +62,51 @@ with TemporaryDirectory() as directory:
     patched_pattern = re.escape(patched).replace(
         re.escape(":notify_mod_provider"), r":(?:notify_mod_provider|cond_[0-9a-f]+)"
     )
-    if re.search(patched_pattern, method):
+    consent_changed = not re.search(patched_pattern, method)
+    if consent_changed:
+        if method.count(original) != 1 or "    .registers 9\n" not in method:
+            raise ValueError("Unexpected ModContentProvider.update implementation")
+        source.write_text(code[:start] + method.replace(original, patched) + code[end:])
+
+    service = smali / "com/motorola/modservice/ui/BatteryMonitorService.smali"
+    listener = service.with_name("BatteryMonitorService$3.smali")
+    service_code = service.read_text()
+    listener_code = listener.read_text()
+    read_preference = '''    const-string v5, "power_sharing"
+
+    .line 337
+    invoke-interface {v4, v5, v1}, Landroid/content/SharedPreferences;->getBoolean(Ljava/lang/String;Z)Z
+
+    move-result v4
+'''
+    sync = ('    invoke-static {v4}, Lcom/motorola/modservice/ui/BatteryMonitorService;'
+            '->updatePowerSharing(Z)V')
+    setter = '''
+.method static updatePowerSharing(Z)V
+    .registers 1
+
+    sput-boolean p0, Lcom/motorola/modservice/ui/BatteryMonitorService;->k:Z
+
+    return-void
+.end method
+'''
+    # The supplemental-battery path caches Power sharing on attach. Refresh
+    # that cache in the existing listener before it re-evaluates charging.
+    sharing_changed = service_code.count(setter) == 0 and sync not in listener_code
+    if sharing_changed:
+        if (listener_code.count(read_preference) != 1
+                or ".field private static k:Z" not in service_code
+                or "updatePowerSharing" in service_code):
+            raise ValueError("Unexpected Moto Mods Power sharing implementation")
+        service.write_text(service_code + setter)
+        listener.write_text(listener_code.replace(
+            read_preference, read_preference + "\n" + sync + "\n", 1
+        ))
+    elif service_code.count(setter) != 1 or listener_code.count(sync) != 1:
+        raise ValueError("Incomplete Moto Mods Power sharing fixup")
+
+    if not consent_changed and not sharing_changed:
         sys.exit(0)
-    if method.count(original) != 1 or "    .registers 9\n" not in method:
-        raise ValueError("Unexpected ModContentProvider.update implementation")
-    source.write_text(code[:start] + method.replace(original, patched) + code[end:])
 
     dex = temp / "classes.dex"
     subprocess.run(
