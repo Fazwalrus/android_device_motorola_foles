@@ -45,9 +45,11 @@ TARGET_SCREEN_WIDTH := 1080
 # That is not cosmetic - -5 ships baseband M6150_07.11.04.16R while -15 ships
 # M6150_19.24.04.61R, a different modem generation, so the old value advertised
 # a firmware requirement that would have left users mismatched.
+ifneq ($(TARGET_BUILD_VARIANT),userdebug)
 BUILD_FINGERPRINT := "motorola/foles/foles:10/QPFS30.130-15-11-15/6c4ce:user/release-keys"
 PRODUCT_BUILD_PROP_OVERRIDES += \
     PRODUCT_NAME=foles_retail \
     PRIVATE_BUILD_DESC="foles-user 10 QPFS30.130-15-11-15 6c4ce release-keys"
+endif
 
 PRODUCT_GMS_CLIENTID_BASE := android-motorola
